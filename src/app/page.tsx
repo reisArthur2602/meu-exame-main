@@ -16,7 +16,7 @@ export default function HomePage() {
             </header>
 
             {/* Hero */}
-            <section className="container py-20 sm:py-28  gap-16 ">
+            <section className="container py-20 sm:py-28  gap-16  text-center">
                 <div>
                     <span className="eyebrow mb-6">Clínica + Exames</span>
                     <h1 className="heading-hero">
@@ -27,7 +27,7 @@ export default function HomePage() {
                         Sem filas, sem espera. Tudo o que você precisa é o seu CPF e o protocolo
                         entregue na clínica.
                     </p>
-                    <div className="mt-10 flex flex-wrap gap-3">
+                    <div className="mt-10 flex flex-wrap gap-3 mx-auto w-fit">
                         <Button asChild variant="accent" size="lg">
                             <Link href="/consultar">
                                 Consultar exame <ArrowRight className="h-4 w-4" />
