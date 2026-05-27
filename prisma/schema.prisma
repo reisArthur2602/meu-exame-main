@@ -1,0 +1,61 @@
+// Prisma schema — plataforma de retirada de exames
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  DEFAULT
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(DEFAULT)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  exams Exam[] @relation("UploadedBy")
+  logs  Log[]
+
+  @@map("users")
+}
+
+model Exam {
+  id           String   @id @default(cuid())
+  patientName  String
+  patientCpf   String
+  protocol     String   @unique
+  ftpPath      String
+  fileName     String
+  uploadedById String
+  uploadedBy   User     @relation("UploadedBy", fields: [uploadedById], references: [id], onDelete: Restrict)
+  createdAt    DateTime @default(now())
+
+  @@index([patientCpf])
+  @@index([patientCpf, protocol])
+  @@map("exams")
+}
+
+model Log {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  details   String?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([action])
+  @@map("logs")
+}
